@@ -1,0 +1,33 @@
+{
+  "funds": [
+    {"id": 122639, "name": "Parag Parikh Flexi Cap Fund", "isin": "INF879O01027", "named": true},
+    {"id": 151165, "name": "360 ONE ELSS Tax Saver Nifty 50 Index Fund", "isin": "INF579M01AN2", "named": true},
+    {"id": 146196, "name": "Edelweiss Small Cap Fund", "isin": "INF754K01JN6", "named": true},
+    {"id": 147704, "name": "Motilal Oswal Large and Midcap Fund", "isin": "INF247L01999", "named": true},
+    {"id": 119732, "name": "SBI PSU FUND", "isin": "INF200K01UY4", "named": true},
+    {"id": 118955, "name": "HDFC Flexi Cap Fund", "isin": "INF179K01UT0"},
+    {"id": 118989, "name": "HDFC Mid Cap Fund", "isin": "INF179K01XQ0"},
+    {"id": 119018, "name": "HDFC Large Cap Fund", "isin": "INF179K01YV8"},
+    {"id": 120586, "name": "ICICI Prudential Large Cap Fund (erstwhile Bluechip Fund)", "isin": "INF109K016L0"},
+    {"id": 118632, "name": "Nippon India Large Cap Fund", "isin": "INF204K01XI3"},
+    {"id": 119598, "name": "SBI Large Cap Fund", "isin": "INF200K01QX4"},
+    {"id": 118778, "name": "Nippon India Small Cap Fund", "isin": "INF204K01K15"},
+    {"id": 120828, "name": "Quant Small Cap Fund", "isin": "INF966L01689"},
+    {"id": 125497, "name": "SBI SMALL CAP FUND", "isin": "INF200K01T51"},
+    {"id": 125354, "name": "Axis Small Cap Fund", "isin": "INF846K01K35"},
+    {"id": 120503, "name": "Axis ELSS- Tax Saver Fund", "isin": "INF846K01EW2"},
+    {"id": 135781, "name": "Mirae Asset ELSS Tax Saver Fund", "isin": "INF769K01DM9"},
+    {"id": 118825, "name": "Mirae Asset Large Cap Fund", "isin": "INF769K01AX2"},
+    {"id": 118834, "name": "Mirae Asset Large & Midcap Fund", "isin": "INF769K01BI1"},
+    {"id": 120166, "name": "Kotak Flexi Cap Fund", "isin": "INF174K01LS2"},
+    {"id": 120847, "name": "Quant ELSS Tax Saver Fund", "isin": "INF966L01986"},
+    {"id": 119723, "name": "SBI ELSS Tax Saver Fund", "isin": "INF200K01UM9"},
+    {"id": 120323, "name": "ICICI Prudential Value Fund (erstwhile Value Discovery Fund)", "isin": "INF109K012K1"},
+    {"id": 120716, "name": "UTI Nifty 50 Index Fund", "isin": "INF789F01XA0"},
+    {"id": 147622, "name": "Motilal Oswal Nifty Midcap 150 Index Fund", "isin": "INF247L01916"},
+    {"id": 148519, "name": "Nippon India Nifty Smallcap 250 Index Fund", "isin": "INF204KB15W0"},
+    {"id": 119788, "name": "SBI GOLD FUND", "isin": "INF200K01RP8"},
+    {"id": 118663, "name": "Nippon India Gold Savings Fund", "isin": "INF204K01YC4"},
+    {"id": 119132, "name": "HDFC Gold ETF Fund of Fund", "isin": "INF179K01VX0"}
+  ]
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MF P/E Tracker</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>MF P/E Tracker</h1>
+    <p id="updated">Loading data…</p>
+    <p id="warning" class="warning" hidden></p>
+  </header>
+
+  <main>
+    <section aria-labelledby="calc-title">
+      <h2 id="calc-title">Monthly SIP split</h2>
+      <form id="settings" autocomplete="off">
+        <label>Amount (₹)<input id="amt" type="number" min="0" step="500" inputmode="numeric"></label>
+        <label>Gold %<input id="gold" type="number" min="0" max="100" inputmode="numeric"></label>
+        <label>Max % per equity fund<input id="cap" type="number" min="0" max="100" inputmode="numeric"></label>
+        <label>Round down to (₹)<input id="step" type="number" min="1" inputmode="numeric"></label>
+      </form>
+      <div id="plan"></div>
+      <div class="actions">
+        <button type="button" id="copy" disabled>Copy plan</button>
+        <button type="button" id="share" disabled>Copy link</button>
+        <button type="button" id="clear" disabled>Clear selection</button>
+        <span id="copied" role="status"></span>
+      </div>
+    </section>
+
+    <section aria-labelledby="funds-title">
+      <h2 id="funds-title">Funds</h2>
+      <input id="search" type="search" placeholder="Search fund name" aria-label="Search fund name">
+      <div id="pills" role="group" aria-label="Category"></div>
+      <p id="count"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th></th><th>Fund</th>
+              <th class="num">Fund P/E</th>
+              <th class="num" title="P/E used for the split">Signal P/E</th>
+              <th class="num">5Y avg</th>
+              <th class="num">vs avg</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="modal" aria-labelledby="modal-title">
+    <h3 id="modal-title"></h3>
+    <p id="modal-note"></p>
+    <div class="chart-box"><canvas id="chart"></canvas></div>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <footer>
+    <p><strong>For education and comparison only. Not investment advice.</strong></p>
+    <p>“Signal P/E” and “5Y avg” are those of each fund's benchmark index (NSE Indices) until the fund has 36 months of its own history, so funds sharing a benchmark show the same signal. “Fund P/E” is the portfolio P/E reported by Tickertape and may differ from other sources. Fund list: AMFI.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.js"
+          integrity="sha384-4W8gMhOYqk0FPg9sAMkb3g/P2fXtzbUyDUUgMlA1EEig8z/U/13EYUjErc1H382b"
+          crossorigin="anonymous" defer></script>
+  <script src="calc.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

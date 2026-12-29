@@ -1,0 +1,41 @@
+name: Update P/E data
+
+on:
+  schedule:
+    - cron: "0 13 * * 1-5" # 18:30 IST, Monday to Friday
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-pe
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test
+        run: python -m unittest discover tests
+      - name: Fetch
+        id: fetch
+        env:
+          TZ: Asia/Kolkata
+        run: python scripts/fetch_pe.py
+      # A partial failure still writes the good data, so commit it and leave the run red.
+      - name: Commit data
+        if: ${{ !cancelled() && steps.fetch.conclusion != 'skipped' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "data: update P/E"
+          git pull --rebase
+          git push
