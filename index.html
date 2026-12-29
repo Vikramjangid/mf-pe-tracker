@@ -15,45 +15,66 @@
   </header>
 
   <main>
-    <section aria-labelledby="calc-title">
-      <h2 id="calc-title">Monthly SIP split</h2>
-      <form id="settings" autocomplete="off">
-        <label>Amount (₹)<input id="amt" type="number" min="0" step="500" inputmode="numeric"></label>
-        <label>Gold %<input id="gold" type="number" min="0" max="100" inputmode="numeric"></label>
-        <label>Max % per equity fund<input id="cap" type="number" min="0" max="100" inputmode="numeric"></label>
-        <label>Round down to (₹)<input id="step" type="number" min="1" inputmode="numeric"></label>
-      </form>
-      <div id="plan"></div>
-      <div class="actions">
-        <button type="button" id="copy" disabled>Copy plan</button>
-        <button type="button" id="share" disabled>Copy link</button>
-        <button type="button" id="clear" disabled>Clear selection</button>
-        <span id="copied" role="status"></span>
-      </div>
-    </section>
+    <aside id="sidebar">
+      <section aria-labelledby="calc-title">
+        <h2 id="calc-title">Monthly SIP split</h2>
+        <form id="settings" autocomplete="off">
+          <label>Amount (₹)<input id="amt" type="number" min="0" step="500" inputmode="numeric"></label>
+          <label>Gold %<input id="gold" type="number" min="0" max="100" inputmode="numeric"></label>
+          <label>Max % per equity fund<input id="cap" type="number" min="0" max="100" inputmode="numeric"></label>
+          <label>Round down to (₹)<input id="step" type="number" min="1" inputmode="numeric"></label>
+        </form>
+        <div id="plan"></div>
+        <div class="actions">
+          <button type="button" id="copy" disabled>Copy plan</button>
+          <button type="button" id="share" disabled>Copy link</button>
+          <button type="button" id="clear" disabled>Clear selection</button>
+          <span id="copied" role="status"></span>
+        </div>
+      </section>
+    </aside>
 
-    <section aria-labelledby="funds-title">
-      <h2 id="funds-title">Funds</h2>
-      <input id="search" type="search" placeholder="Search fund name" aria-label="Search fund name">
-      <div id="pills" role="group" aria-label="Category"></div>
-      <p id="count"></p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th></th><th>Fund</th>
-              <th class="num">Fund P/E</th>
-              <th class="num" title="P/E used for the split">Signal P/E</th>
-              <th class="num">5Y avg</th>
-              <th class="num">vs avg</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="rows"></tbody>
-        </table>
+    <div id="content">
+      <div id="tabs" role="tablist" aria-label="View">
+        <button type="button" role="tab" id="tab-mine" aria-controls="view-mine">My funds</button>
+        <button type="button" role="tab" id="tab-all" aria-controls="view-all">Explore all</button>
       </div>
-    </section>
+
+      <div id="view-mine" role="tabpanel" aria-labelledby="tab-mine">
+        <p id="empty" class="hint">No funds selected yet. Open “Explore all” and tick the funds you own.</p>
+        <div id="cards"></div>
+        <section id="summary" aria-labelledby="summary-title" hidden>
+          <h2 id="summary-title">Summary and observations</h2>
+          <ul id="notes"></ul>
+        </section>
+      </div>
+
+      <div id="view-all" role="tabpanel" aria-labelledby="tab-all">
+        <section aria-label="All funds">
+          <input id="search" type="search" placeholder="Search fund name" aria-label="Search fund name">
+          <div id="pills" role="group" aria-label="Category"></div>
+          <p id="count"></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th></th><th>Fund</th>
+                  <th class="num">Fund P/E</th>
+                  <th class="num" title="P/E used for the split">Signal P/E</th>
+                  <th class="num">5Y avg</th>
+                  <th class="num">vs avg</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
   </main>
+
+  <button type="button" id="mobile-bar" hidden></button>
 
   <dialog id="modal" aria-labelledby="modal-title">
     <h3 id="modal-title"></h3>

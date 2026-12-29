@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { allocate, signalOf, statusOf } = require("../calc.js");
+const { allocate, signalOf, statusOf, rangePosition, sparklinePoints } = require("../calc.js");
 
 const benchmarks = {
   cheap: { name: "CHEAP", pe: 18, avg: 20 }, // 10% discount
@@ -48,9 +48,20 @@ test("own history replaces the benchmark only at 36 months", () => {
   assert.strictEqual(signalOf(fund(1, "dear", { ...own, months: 36 }), benchmarks).basis, "fund");
 });
 
-test("status bands", () => {
-  assert.strictEqual(statusOf({ pe: 18, avg: 20 }), "Undervalued");
-  assert.strictEqual(statusOf({ pe: 20.5, avg: 20 }), "Fair");
-  assert.strictEqual(statusOf({ pe: 25, avg: 20 }), "Expensive");
+test("verdict bands", () => {
+  const verdict = (pe) => statusOf({ pe, avg: 20 });
+  assert.deepStrictEqual([18, 19, 19.5, 21, 21.5, 24, 24.5].map(verdict), [
+    "Reasonably priced", "Fair value", "Fair value", "Fair value", "Premium", "Premium", "Elevated",
+  ]);
   assert.strictEqual(statusOf(null), "No signal");
+});
+
+test("range position is clamped and survives a flat range", () => {
+  assert.deepStrictEqual([10, 15, 20, 25].map((v) => rangePosition(v, 10, 20)), [0, 50, 100, 100]);
+  assert.strictEqual(rangePosition(5, 5, 5), 50);
+});
+
+test("sparkline points span the box", () => {
+  assert.strictEqual(sparklinePoints([1, 2, 3], 100, 20, 1, 3), "0,20 50,10 100,0");
+  assert.strictEqual(sparklinePoints([2], 100, 20, 2, 2), "50,20");
 });

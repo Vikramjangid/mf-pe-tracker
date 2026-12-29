@@ -66,6 +66,9 @@ class Universe(unittest.TestCase):
             "Open Ended Schemes(Index Funds - Debt Funds)", "Acme Gilt Index Fund"))
         self.assertEqual(fetch_pe.category_of(
             "Open Ended Schemes(Other Scheme - FoF Domestic)", "Acme Gold Fund"), "Gold")
+        self.assertEqual(fetch_pe.category_of(
+            "Open Ended Schemes(Fund of Funds Scheme (Domestic) - Fund of Funds Scheme (Domestic))",
+            "Acme Gold ETF Fund of Fund"), "Gold")
 
 
 class History(unittest.TestCase):

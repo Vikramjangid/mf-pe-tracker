@@ -42,7 +42,9 @@ def category_of(header, name):
     if not header.startswith("Open Ended"):
         return None
     inner = header.partition("(")[2].rstrip(")").lower()
-    if "gold" in inner or ("fof domestic" in inner and "gold" in name.lower()):
+    # AMFI writes the category both as "FoF Domestic" and "Fund of Funds Scheme (Domestic)".
+    domestic_fof = "fof domestic" in inner or "fund of funds scheme (domestic" in inner
+    if "gold" in inner or (domestic_fof and "gold" in name.lower()):
         return None if "silver" in name.lower() else "Gold"
     if "index funds" in inner:
         if "debt" in inner or "hybrid" in inner or DEBT_WORDS.search(name):

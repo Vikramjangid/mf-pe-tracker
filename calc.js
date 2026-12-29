@@ -3,7 +3,8 @@
   "use strict";
 
   const OWN_HISTORY_NEEDED = 36;
-  const BADGE_BAND = 0.05;
+  const FAIR_BAND = 0.05;
+  const ELEVATED_ABOVE = 0.2;
 
   /* What decides the split: the fund's own history once it is long enough, else its benchmark's. */
   function signalOf(fund, benchmarks) {
@@ -24,8 +25,26 @@
   function statusOf(signal) {
     if (!signal) return "No signal";
     const discount = discountOf(signal);
-    if (discount > BADGE_BAND) return "Undervalued";
-    return discount < -BADGE_BAND ? "Expensive" : "Fair";
+    if (discount > FAIR_BAND) return "Reasonably priced";
+    if (discount >= -FAIR_BAND) return "Fair value";
+    return discount >= -ELEVATED_ABOVE ? "Premium" : "Elevated";
+  }
+
+  /* Where a value sits between min and max, as a percentage. */
+  function rangePosition(value, min, max) {
+    if (!(max > min)) return 50;
+    return Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100));
+  }
+
+  /* SVG polyline points; low maps to the bottom edge, high to the top. */
+  function sparklinePoints(values, width, height, low, high) {
+    const span = high - low || 1;
+    const gap = values.length > 1 ? width / (values.length - 1) : 0;
+    return values.map((v, i) => {
+      const x = values.length > 1 ? i * gap : width / 2;
+      const y = height - ((v - low) / span) * height;
+      return `${+x.toFixed(1)},${+y.toFixed(1)}`;
+    }).join(" ");
   }
 
   function floorTo(value, step) {
@@ -76,7 +95,7 @@
     return { rows, liquid: total - invested, total };
   }
 
-  const api = { OWN_HISTORY_NEEDED, signalOf, discountOf, statusOf, allocate };
+  const api = { OWN_HISTORY_NEEDED, signalOf, discountOf, statusOf, rangePosition, sparklinePoints, allocate };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Calc = api;
 })(this);

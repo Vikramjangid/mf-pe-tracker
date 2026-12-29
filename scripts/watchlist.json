@@ -28,6 +28,7 @@
     {"id": 148519, "name": "Nippon India Nifty Smallcap 250 Index Fund", "isin": "INF204KB15W0"},
     {"id": 119788, "name": "SBI GOLD FUND", "isin": "INF200K01RP8"},
     {"id": 118663, "name": "Nippon India Gold Savings Fund", "isin": "INF204K01YC4"},
-    {"id": 119132, "name": "HDFC Gold ETF Fund of Fund", "isin": "INF179K01VX0"}
+    {"id": 119132, "name": "HDFC Gold ETF Fund of Fund", "isin": "INF179K01VX0"},
+    {"id": 153007, "name": "Mirae Asset Gold ETF Fund of Fund", "isin": "INF769K01MV1", "named": true}
   ]
 }

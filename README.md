@@ -25,6 +25,7 @@ node --test tests/calc.test.js
 
 - A fund qualifies when its signal P/E is below its 5-year average.
 - The signal is the benchmark index's P/E against its own average. After 36 monthly readings, the fund's own history is used instead.
+- Verdicts compare the signal P/E with its average: more than 5% below is "Reasonably priced", within 5% "Fair value", up to 20% above "Premium", beyond that "Elevated".
 - Gold funds get a fixed share. The rest is divided by discount size, capped per fund and rounded down.
 - Everything left over is shown as "Liquid Fund / Dry Powder". It is not redistributed.
 
